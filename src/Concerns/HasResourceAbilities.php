@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize\Concerns;
+namespace Ayd\Authorize\Concerns;
 
-use InfCompany\Authorize\ResourceAbilitiesResolver;
+use Ayd\Authorize\ResourceAbilitiesResolver;
 
 trait HasResourceAbilities
 {

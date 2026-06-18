@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize\Laravel\Concerns;
+namespace Ayd\Authorize\Laravel\Concerns;
 
 use Illuminate\Http\Request;
-use InfCompany\Authorize\ResourceAbilities;
+use Ayd\Authorize\ResourceAbilities;
 
 trait IncludesResourceAbilities
 {

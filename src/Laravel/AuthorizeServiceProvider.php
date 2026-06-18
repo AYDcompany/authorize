@@ -2,15 +2,18 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize\Laravel;
+namespace Ayd\Authorize\Laravel;
 
 use Illuminate\Support\ServiceProvider;
-use InfCompany\Authorize\ResourceAbilitiesResolver;
+use Ayd\Authorize\ResourceAbilitiesResolver;
 
 class AuthorizeServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(ResourceAbilitiesResolver::class, fn (): ResourceAbilitiesResolver => ResourceAbilitiesResolver::make());
+        $this->app->singleton(
+            ResourceAbilitiesResolver::class,
+            fn(): ResourceAbilitiesResolver => ResourceAbilitiesResolver::make(),
+        );
     }
 }

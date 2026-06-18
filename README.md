@@ -1,4 +1,4 @@
-# INF Company Authorize
+# AYD Company Authorize
 
 Shared authorization decision builder for Laravel and Hyperf applications.
 
@@ -28,16 +28,16 @@ The package focuses on API response abilities:
 ## Installation
 
 ```bash
-composer require inf-company/authorize
+composer require ayd/authorize
 ```
 
-For local package development this package expects `inf-company/api-response-base`
+For local package development this package expects `ayd/api-response-base`
 to be available through the local path repository configured in `composer.json`.
 
 ## Core Usage
 
 ```php
-use InfCompany\Authorize\ResourceAbilitiesResolver;
+use Ayd\Authorize\ResourceAbilitiesResolver;
 
 $abilities = ResourceAbilitiesResolver::make()
     ->allow('detail')
@@ -69,8 +69,8 @@ This produces:
 For page-level RBAC maps:
 
 ```php
-use InfCompany\Authorize\ResourceAbilitiesResolver;
-use InfCompany\ApiResponseBase\Meta;
+use Ayd\ApiResponseBase\Meta;
+use Ayd\Authorize\ResourceAbilitiesResolver;
 
 $meta = Meta::abilities(ResourceAbilitiesResolver::fromBooleanMap([
     'create' => $user->can('product.create'),
@@ -81,9 +81,9 @@ $meta = Meta::abilities(ResourceAbilitiesResolver::fromBooleanMap([
 ## Model Usage
 
 ```php
-use InfCompany\Authorize\Concerns\HasResourceAbilities;
-use InfCompany\Authorize\Contracts\HasResourceAbilities as HasResourceAbilitiesContract;
-use InfCompany\Authorize\ResourceAbilitiesResolver;
+use Ayd\Authorize\ResourceAbilitiesResolver;
+use Ayd\Authorize\Concerns\HasResourceAbilities;
+use Ayd\Authorize\Contracts\HasResourceAbilities as HasResourceAbilitiesContract;
 
 class Product extends Model implements HasResourceAbilitiesContract
 {
@@ -109,7 +109,7 @@ class Product extends Model implements HasResourceAbilitiesContract
 ```php
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use InfCompany\Authorize\Laravel\Concerns\IncludesResourceAbilities;
+use Ayd\Authorize\Laravel\Concerns\IncludesResourceAbilities;
 
 class ProductResource extends JsonResource
 {
@@ -128,14 +128,14 @@ class ProductResource extends JsonResource
 
 The Laravel service provider is listed for package discovery and registers
 `ResourceAbilitiesResolver` as an empty singleton. It does not bind
-`InfCompany\ApiResponseBase\Contracts\AbilitiesResolver` by default, so existing
+`Ayd\ApiResponseBase\Contracts\AbilitiesResolver` by default, so existing
 API responses will not suddenly emit empty `meta.abilities`.
 
 Bind your own resolver if you want automatic `meta.abilities` injection through
-`inf-company/api-response-laravel`:
+`ayd/api-response-laravel`:
 
 ```php
-use InfCompany\ApiResponseBase\Contracts\AbilitiesResolver;
+use Ayd\ApiResponseBase\Contracts\AbilitiesResolver;
 
 $this->app->bind(AbilitiesResolver::class, ProductPageAbilitiesResolver::class);
 ```
@@ -146,13 +146,13 @@ The Hyperf `ConfigProvider` registers `ResourceAbilitiesResolver` as a dependenc
 Use the core builder in resources, transformers, or services:
 
 ```php
-use InfCompany\Authorize\ResourceAbilities;
+use Ayd\Authorize\ResourceAbilities;
 
 $abilities = ResourceAbilities::resolve($product, $user);
 ```
 
-To integrate page-level abilities with `inf-company/api-response-hyperf`, bind an
-implementation of `InfCompany\ApiResponseBase\Contracts\AbilitiesResolver` in
+To integrate page-level abilities with `ayd/api-response-hyperf`, bind an
+implementation of `Ayd\ApiResponseBase\Contracts\AbilitiesResolver` in
 your Hyperf dependency config.
 
 ## Design Notes

@@ -2,15 +2,13 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize;
+namespace Ayd\Authorize;
 
-use InfCompany\ApiResponseBase\Contracts\AbilitiesResolver;
+use Ayd\ApiResponseBase\Contracts\AbilitiesResolver;
 
 class ResourceAbilitiesResolver implements AbilitiesResolver
 {
-    public function __construct(private array $abilities = [])
-    {
-    }
+    public function __construct(private array $abilities = []) {}
 
     public static function make(array $abilities = []): self
     {
@@ -24,7 +22,10 @@ class ResourceAbilitiesResolver implements AbilitiesResolver
     {
         return array_reduce(
             array_keys($abilities),
-            fn (self $resolver, string $action): self => $resolver->action($action, $abilities[$action]),
+            fn(self $resolver, string $action): self => $resolver->action(
+                $action,
+                $abilities[$action],
+            ),
             self::make(),
         );
     }
@@ -42,10 +43,14 @@ class ResourceAbilitiesResolver implements AbilitiesResolver
     /**
      * @param bool|array{allowed?: bool, reason?: string, fields?: array<string, mixed>}|AbilityDecision $decision
      */
-    public function action(string $action, bool|array|AbilityDecision $decision): self
-    {
+    public function action(
+        string $action,
+        bool|array|AbilityDecision $decision,
+    ): self {
         $clone = clone $this;
-        $clone->abilities[$action] = AbilityDecision::from($decision)->toArray();
+        $clone->abilities[$action] = AbilityDecision::from(
+            $decision,
+        )->toArray();
 
         return $clone;
     }
@@ -62,7 +67,7 @@ class ResourceAbilitiesResolver implements AbilitiesResolver
         bool|array|AbilityDecision|null $actionDecision = null,
     ): self {
         $fieldDecisions = [
-            '*' => AbilityDecision::from($default)->toArray(),
+            "*" => AbilityDecision::from($default)->toArray(),
         ];
 
         foreach ($fields as $field => $decision) {
@@ -71,12 +76,16 @@ class ResourceAbilitiesResolver implements AbilitiesResolver
                 $decision = true;
             }
 
-            $fieldDecisions[(string) $field] = AbilityDecision::from($decision)->toArray();
+            $fieldDecisions[(string) $field] = AbilityDecision::from(
+                $decision,
+            )->toArray();
         }
 
         return $this->action(
             $action,
-            AbilityDecision::from($actionDecision ?? true)->withFields($fieldDecisions),
+            AbilityDecision::from($actionDecision ?? true)->withFields(
+                $fieldDecisions,
+            ),
         );
     }
 

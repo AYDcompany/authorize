@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize\Contracts;
+namespace Ayd\Authorize\Contracts;
 
-use InfCompany\Authorize\ResourceAbilitiesResolver;
+use Ayd\Authorize\ResourceAbilitiesResolver;
 
 interface HasResourceAbilities
 {
-    public function resolveAbilities(mixed $user = null): array|ResourceAbilitiesResolver;
+    public function resolveAbilities(
+        mixed $user = null,
+    ): array|ResourceAbilitiesResolver;
 }

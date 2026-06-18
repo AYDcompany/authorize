@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize;
+namespace Ayd\Authorize;
 
 final class AbilityDecision
 {
@@ -13,8 +13,7 @@ final class AbilityDecision
         private readonly bool $allowed,
         private readonly ?string $reason = null,
         private readonly ?array $fields = null,
-    ) {
-    }
+    ) {}
 
     public static function allow(?string $reason = null): self
     {
@@ -40,10 +39,10 @@ final class AbilityDecision
         }
 
         return new self(
-            allowed: (bool) ($decision['allowed'] ?? false),
-            reason: $decision['reason'] ?? null,
-            fields: isset($decision['fields']) && is_array($decision['fields'])
-                ? self::normalizeFields($decision['fields'])
+            allowed: (bool) ($decision["allowed"] ?? false),
+            reason: $decision["reason"] ?? null,
+            fields: isset($decision["fields"]) && is_array($decision["fields"])
+                ? self::normalizeFields($decision["fields"])
                 : null,
         );
     }
@@ -53,7 +52,11 @@ final class AbilityDecision
      */
     public function withFields(array $fields): self
     {
-        return new self($this->allowed, $this->reason, self::normalizeFields($fields));
+        return new self(
+            $this->allowed,
+            $this->reason,
+            self::normalizeFields($fields),
+        );
     }
 
     /**
@@ -61,14 +64,14 @@ final class AbilityDecision
      */
     public function toArray(): array
     {
-        $decision = ['allowed' => $this->allowed];
+        $decision = ["allowed" => $this->allowed];
 
         if ($this->reason !== null) {
-            $decision['reason'] = $this->reason;
+            $decision["reason"] = $this->reason;
         }
 
         if ($this->fields !== null) {
-            $decision['fields'] = $this->fields;
+            $decision["fields"] = $this->fields;
         }
 
         return $decision;

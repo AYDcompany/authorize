@@ -2,15 +2,18 @@
 
 declare(strict_types=1);
 
-namespace InfCompany\Authorize;
+namespace Ayd\Authorize;
 
-use InfCompany\Authorize\Contracts\HasResourceAbilities as HasResourceAbilitiesContract;
+use Ayd\Authorize\Contracts\HasResourceAbilities as HasResourceAbilitiesContract;
 
 final class ResourceAbilities
 {
     public static function resolve(mixed $resource, mixed $user = null): array
     {
-        if ($resource instanceof HasResourceAbilitiesContract && method_exists($resource, 'abilities')) {
+        if (
+            $resource instanceof HasResourceAbilitiesContract &&
+            method_exists($resource, "abilities")
+        ) {
             return $resource->abilities($user);
         }
 
@@ -22,11 +25,14 @@ final class ResourceAbilities
                 : $abilities;
         }
 
-        if (is_object($resource) && method_exists($resource, 'abilities')) {
+        if (is_object($resource) && method_exists($resource, "abilities")) {
             return $resource->abilities($user);
         }
 
-        if (is_object($resource) && method_exists($resource, 'resolveAbilities')) {
+        if (
+            is_object($resource) &&
+            method_exists($resource, "resolveAbilities")
+        ) {
             $abilities = $resource->resolveAbilities($user);
 
             return $abilities instanceof ResourceAbilitiesResolver
