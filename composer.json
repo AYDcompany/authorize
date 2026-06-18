@@ -1,6 +1,7 @@
 {
   "name": "inf-company/authorize",
   "description": "A shared authorization package for Hyperf and Laravel applications at INF Company.",
+  "version": "1.0.0",
   "type": "library",
   "license": "MIT",
   "autoload": {
